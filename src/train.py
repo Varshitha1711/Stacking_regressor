@@ -32,7 +32,7 @@ X_train_scaled = preprocessor.fit_transform(
 )
 
 rf = RandomForestRegressor(
-    n_estimators=200,
+    n_estimators=70,
     random_state=42,
     n_jobs=1
 )
@@ -40,7 +40,7 @@ rf = RandomForestRegressor(
 ridge = Ridge()
 
 xgb = XGBRegressor(
-    n_estimators=300,
+    n_estimators=70,
     learning_rate=0.05,
     max_depth=5,
     random_state=42
@@ -72,7 +72,8 @@ os.makedirs(
 
 joblib.dump(
     stack,
-    "../models/stack_model.pkl"
+    "../models/stack_model.pkl",
+    compress=3
 )
 
 joblib.dump(
